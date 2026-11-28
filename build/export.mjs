@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GENERIC, loadTerms, scanText } from '../scripts/check-private.mjs';
+import { loadStories } from './stories.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -103,6 +104,14 @@ const ids = validate(pack);
 const profile = readJson('profile.json');
 const av = avatar(pack);
 const preview = source !== 'export';
+const terms = loadTerms(process.env.SITE_PRIVATE_TERMS_FILE) || [];
+let stories;
+try {
+  stories = loadStories(root, new Set(pack.projects.map((p) => p.id)), terms);
+} catch (e) {
+  fail(e.message);
+}
+const storyOf = new Map(stories.map((s) => [s.id, `/story/${s.id}/`]));
 
 const learn = (profile.learn || []).map((l) => ({ id: l.id, line: l.line, backedBy: (l.backedBy || []).filter((r) => ids.has(r)) }));
 const content = {
@@ -114,14 +123,13 @@ const content = {
   links: pickKeys(pack.links || {}, ['github', 'linkedin', 'hos']),
   now: pack.now.map((o) => pickKeys(o, KEEP.now)),
   journey: pack.journey.map((o) => pickKeys(o, KEEP.journey)),
-  projects: pack.projects.map((o) => pickKeys(o, KEEP.projects)),
+  projects: pack.projects.map((o) => ({ ...pickKeys(o, KEEP.projects), ...(storyOf.has(o.id) && { story: storyOf.get(o.id) }) })),
   oneLiners: pack.oneLiners.map((o) => pickKeys(o, KEEP.oneLiners)),
   learn,
   eras: profile.eras,
 };
 const js = 'window.CONTENT = ' + JSON.stringify(content, null, 1) + ';\n';
 
-const terms = loadTerms(process.env.SITE_PRIVATE_TERMS_FILE) || [];
 const hits = scanText(js, terms);
 if (hits.length) fail(`content matches ${hits.map((h) => h.what).join(', ')}`);
 
@@ -146,16 +154,26 @@ const fill = {
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, 'assets'), { recursive: true });
 fs.mkdirSync(path.join(dist, 'fonts'), { recursive: true });
-for (const f of STATICS) {
-  if (!f.endsWith('.html')) { fs.copyFileSync(path.join(root, f), path.join(dist, f)); continue; }
-  let s = fs.readFileSync(path.join(root, f), 'utf8');
-  for (const [k, v] of Object.entries(fill)) s = s.replaceAll(k, v);
+function writePage(f, s, out, extra = {}) {
+  for (const [k, v] of Object.entries({ ...extra, ...fill })) s = s.replaceAll(k, v);
   s = s.replaceAll('assets/avatar.webp', avatarPath);
   if (preview) s = s.replace('<title>', '<title>preview · ');
   const left = s.match(/__[A-Z_]+__/);
   if (left) { fs.rmSync(dist, { recursive: true, force: true }); fail(`${f} has an unfilled placeholder ${left[0]}`); }
-  fs.writeFileSync(path.join(dist, f), s);
+  fs.writeFileSync(out, s);
+}
+for (const f of STATICS) {
+  if (!f.endsWith('.html')) { fs.copyFileSync(path.join(root, f), path.join(dist, f)); continue; }
+  writePage(f, fs.readFileSync(path.join(root, f), 'utf8'), path.join(dist, f));
+}
+const storyTemplate = fs.readFileSync(path.join(root, 'story.html'), 'utf8');
+for (const st of stories) {
+  const dir = path.join(dist, 'story', st.id);
+  fs.mkdirSync(dir, { recursive: true });
+  const page = storyTemplate.replace('__STORY_HEAD__', () => st.head).replace('__STORY_BODY__', () => st.body);
+  writePage(`story ${st.id}`, page, path.join(dir, 'index.html'), { __STORY_TITLE__: esc(st.title), __STORY_LEDE__: esc(st.lede), __STORY_ID__: st.id });
+  for (const [f, bytes] of st.images) fs.writeFileSync(path.join(dir, f), bytes);
 }
 fs.writeFileSync(path.join(dist, 'content.js'), js);
 fs.writeFileSync(path.join(dist, avatarPath), av.bytes);
-console.log(`built dist/ from ${source}: ${content.oneLiners.length} lines, ${content.journey.length} milestones, ${content.projects.length} projects, ${content.now.length} now, avatar from ${av.from}, ${GENERIC.length} generic patterns and ${terms.length} private terms checked${preview ? ', preview title' : ''}`);
+console.log(`built dist/ from ${source}: ${content.oneLiners.length} lines, ${content.journey.length} milestones, ${content.projects.length} projects, ${content.now.length} now, ${stories.length} stories, avatar from ${av.from}, ${GENERIC.length} generic patterns and ${terms.length} private terms checked${preview ? ', preview title' : ''}`);

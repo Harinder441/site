@@ -50,7 +50,8 @@
     return {
       kind: 'project', w: w, k: key(w) - 0.25, id: 'p-' + slug(o.id || o.name), pid: o.id, name: o.name, era: o.era,
       what: pick(o, ['what', 'line', 'description', 'oneLine']), stack: list(o.stack).join(' · '),
-      link: pick(o, ['link', 'url', 'href']), repo: pick(o, ['repo']), status: String(o.status || '')
+      link: pick(o, ['link', 'url', 'href']), repo: pick(o, ['repo']), status: String(o.status || ''),
+      story: /^\/story\/[a-z0-9-]+\/$/.test(o.story || '') ? o.story : ''
     };
   });
 
@@ -88,7 +89,7 @@
     }
     var st = e.status.toLowerCase();
     var cls = /live/.test(st) ? 'live' : /dead/.test(st) ? 'dead' : '';
-    var hrefs = [];
+    var hrefs = e.story ? ['<a class="lk story-link" href="' + esc(e.story) + '">the story</a>'] : [];
     var bare = function (u) { return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); };
     if (e.link && cls !== 'dead') hrefs.push('<a class="lk" href="' + esc(e.link) + '">' + esc(bare(e.link)) + '</a>');
     if (e.link && cls === 'dead') hrefs.push('<span class="lk gone">' + esc(bare(e.link)) + ' (no longer responds)</span>');

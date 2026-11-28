@@ -25,6 +25,24 @@ open dist/index.html
 
 Node 20 or newer. There are no dependencies to install.
 
+## Stories
+
+A project can have a story page at `/story/<id>/`. Each story is a folder, `stories/<id>/`, where `<id>` is the
+project's id in the content:
+
+- `index.md`: front matter (`project`, `title`, `lede`, `status`, `started` as `YYYY-MM`, `facts`, `stack`), then
+  Markdown: `### ` headings, paragraphs, `*an aside*`, `**bold**`, inline code, and images as
+  `![alt text](file.webp "caption")`. Two image lines in a row sit side by side.
+- A timeline row is one list line, `- date · text` or `- date · tag · text` (a tag marks a big chapter). A new
+  chapter is one new line at the end of the list. A list of `- **Term** text` lines is drawn as a term list.
+- The images beside it: `.webp` only, under 300 KB each, with no EXIF, XMP or ICC data
+  (`cwebp -metadata none`).
+
+The build renders `story.html` for each folder, copies the images, and adds `story` to that project, so its row
+shows a "the story" link. It stops and writes nothing when the project id is unknown, an image is missing, too big,
+carries metadata or is not used, a front-matter field is missing, or the text matches a private pattern.
+`npm test` runs these checks on broken sample stories.
+
 ## Privacy check
 
 ```sh
