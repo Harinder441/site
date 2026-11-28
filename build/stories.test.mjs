@@ -33,6 +33,18 @@ test('a good story renders sections, timeline and the image', () => {
   assert.match(s.head, /Sep 2025 to now · <b>3<\/b> commits/);
 });
 
+test('an "around" year dates a row and a lone portrait image sits narrow', () => {
+  const body = '### How it went\n\n- around 2020 · notion · Before.\n- Jul 2026 · After.\n\n![phone](p.webp "Phone")';
+  const [s] = loadStories(site({ 'stories/demo/index.md': md('demo', body), 'stories/demo/p.webp': webp(390, 736) }), ids, []);
+  assert.match(s.body, /<span>around 2020<\/span><span class="k">notion<\/span>/);
+  assert.match(s.body, /<div class="phones"><figure class="shot"><img src="\/story\/demo\/p.webp" width="390" height="736"/);
+});
+
+test('a row without a date fails', () => {
+  const body = '### How it went\n\n- sometime · Before.\n\n![alt](a.webp "caption")';
+  assert.throws(() => loadStories(site({ 'stories/demo/index.md': md('demo', body), 'stories/demo/a.webp': webp(10, 10) }), ids, []), /needs "date · text"/);
+});
+
 test('a missing image fails', () => {
   assert.throws(() => loadStories(site({ 'stories/demo/index.md': md('demo', GOOD) }), ids, []), /a.webp is missing/);
 });

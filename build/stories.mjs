@@ -5,7 +5,7 @@ import { scanText } from '../scripts/check-private.mjs';
 const FIELDS = ['project', 'title', 'lede', 'status', 'started', 'facts', 'stack'];
 const MAX_IMAGE = 300 * 1024;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const DATE = /^(\d{1,2} )?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$/;
+const DATE = /^(around )?((\d{1,2} )?(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) )?\d{4}$/;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const inline = (s) => esc(s)
@@ -89,7 +89,9 @@ export function renderStory(story, id, images) {
     } else if (rows.every((r) => r.startsWith('![')) && rows.length > 1) {
       out.push('<div class="phones">' + rows.map((r) => figure(r, base, images)).join('') + '</div>');
     } else if (rows[0].startsWith('![')) {
-      out.push(figure(block, base, images));
+      const fig = figure(block, base, images);
+      const [, w, h] = /width="(\d+)" height="(\d+)"/.exec(fig);
+      out.push(+h > +w ? `<div class="phones">${fig}</div>` : fig);
     } else if (rows.every((r) => r.startsWith('- '))) {
       out.push(list(rows.map((r) => r.slice(2).trim())));
     } else if (/^\*[^*].*\*$/.test(block)) {
