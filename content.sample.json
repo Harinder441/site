@@ -1,0 +1,347 @@
+{
+  "profile": {
+    "headline": "I build agents, and I build with agents.",
+    "role": "Shopify engineer at SkaiLama"
+  },
+  "links": {
+    "github": "https://github.com/Harinder441",
+    "linkedin": "https://www.linkedin.com/in/harinder441",
+    "hos": "https://gethos.vercel.app"
+  },
+  "now": [
+    {
+      "id": "n1",
+      "kind": "work",
+      "line": "At SkaiLama I build Shopify apps: discount logic in Shopify Functions, checkout UI extensions and theme app extensions."
+    },
+    {
+      "id": "n2",
+      "kind": "work",
+      "line": "Most of my work is now AI inside Shopify apps: a chatbot for merchants, MCP servers and a Shopify Sidekick extension."
+    },
+    {
+      "id": "n3",
+      "kind": "work",
+      "line": "I build the agent setup we work in: Claude Code skills, sub-agents, and loops where agents write tests, run them and fix what fails."
+    },
+    {
+      "id": "n4",
+      "kind": "own",
+      "line": "I also build hos, an open-source server that runs coding agents as a team with a shared memory, and LifeOS, a life app that agents drive through a CLI."
+    },
+    {
+      "id": "n5",
+      "kind": "how",
+      "line": "I don't type code anymore. I dictate what I want by voice, review and approve the plan, and my agents build and test it."
+    }
+  ],
+  "oneLiners": [
+    {
+      "id": "o004",
+      "n": 4,
+      "date": "2026-08-01",
+      "type": "built",
+      "line": "Spent a Saturday shipping a batch of LifeOS improvements, from a subtask fix to role colors in the calendar."
+    },
+    {
+      "id": "o023",
+      "n": 23,
+      "date": "2026-09-26",
+      "type": "built",
+      "line": "Taught LifeOS that some habits are weekday-only, so their streak now survives the weekend."
+    },
+    {
+      "id": "o027",
+      "n": 27,
+      "date": "2026-10-09",
+      "type": "built",
+      "line": "My agents finished the first version of hos, my agent orchestrator, while I was working on something else."
+    },
+    {
+      "id": "o030",
+      "n": 30,
+      "date": "2026-10-17",
+      "type": "built",
+      "line": "Set up a friend with his own copy of LifeOS in an afternoon, on his own Supabase and Vercel."
+    },
+    {
+      "id": "o040",
+      "n": 40,
+      "date": "2026-11-05",
+      "type": "learned",
+      "line": "Thought our chatbot's slow first reply came from cache misses, but it was the length of the answer, the output tokens."
+    },
+    {
+      "id": "o041",
+      "n": 41,
+      "date": "2026-11-10",
+      "type": "built",
+      "line": "Built latchkey, a credential manager for my agents, from idea to live in one evening."
+    },
+    {
+      "id": "o044",
+      "n": 44,
+      "date": "2026-11-13",
+      "type": "built",
+      "line": "Made Tide keep every audio track and subtitle and serve HLS, so I can switch language right in the browser."
+    },
+    {
+      "id": "o048",
+      "n": 48,
+      "date": "2026-11-24",
+      "type": "fixed",
+      "line": "New Shopify collections were invisible to our MCP server on Admin API 2026-04; they show from 2026-07, so I moved up."
+    },
+    {
+      "id": "o049",
+      "n": 49,
+      "date": "2026-11-26",
+      "type": "fixed",
+      "line": "Node fetch kept using IPv6 even with ipv4first; net.setDefaultAutoSelectFamily(false) is what finally fixed it."
+    },
+    {
+      "id": "o079",
+      "n": 79,
+      "date": "2026-07-25",
+      "type": "learned",
+      "line": "A bare null in a Postgres INSERT ... SELECT gets typed as text, which broke my LifeOS seed migration on numeric and array columns."
+    }
+  ],
+  "journey": [
+    {
+      "id": "j01",
+      "date": "2019-07",
+      "end": "2022-12",
+      "era": "maths",
+      "title": "BSc (Hons) Mathematics, Akal University",
+      "line": "Maths degree, and my first C, C++ and Python."
+    },
+    {
+      "id": "j02",
+      "date": "2021",
+      "era": "maths",
+      "title": "Chose code",
+      "line": "In the third year of the BSc I chose coding over a maths career: DSA, then the web."
+    },
+    {
+      "id": "j06",
+      "date": "2023-01",
+      "era": "python",
+      "title": "100 Days of Python",
+      "line": "Games, scrapers and Flask apps from the course: 17 of them pushed to GitHub between 13 and 18 January 2023."
+    },
+    {
+      "id": "j15",
+      "date": "2025-09",
+      "era": "tools",
+      "title": "Tide",
+      "line": "Built my own YouTube interface because I prefer my UI to theirs; it grew into a media app."
+    },
+    {
+      "id": "j18",
+      "date": "2026-07",
+      "era": "agents",
+      "title": "LifeOS",
+      "line": "My own life-management system replaced Notion; I write a daily review in it every day since 25 July 2026."
+    },
+    {
+      "id": "j20",
+      "date": "2026-09",
+      "era": "agents",
+      "title": "The brain",
+      "line": "One git repo of rules, skills, profiles and history that every agent chat works inside."
+    },
+    {
+      "id": "j21",
+      "date": "2026-10",
+      "era": "agents",
+      "title": "hos",
+      "line": "A server that runs my agent chats like a team: a lead, helpers, tasks, file locks and messages."
+    },
+    {
+      "id": "j23",
+      "date": "2026-11-27",
+      "era": "agents",
+      "title": "hos goes public",
+      "line": "Released hos, hos-brain and hos-code as open source, with docs at gethos.vercel.app."
+    }
+  ],
+  "projects": [
+    {
+      "id": "hos",
+      "name": "hos",
+      "year": 2026,
+      "date": "2026-10",
+      "era": "agents",
+      "what": "Run your agents like a team that remembers: a local server that runs coding agents as chats with a lead, tasks, file locks and a git brain.",
+      "stack": [
+        "TypeScript",
+        "Node 22",
+        "React",
+        "SQLite",
+        "Claude Agent SDK",
+        "MCP"
+      ],
+      "link": "https://gethos.vercel.app",
+      "repo": "https://github.com/Harinder441/hos",
+      "status": "live",
+      "released": "2026-11-27"
+    },
+    {
+      "id": "hos-brain",
+      "name": "hos-brain",
+      "year": 2026,
+      "date": "2026-11",
+      "era": "agents",
+      "what": "The starter brain for hos: the rules, profiles and skills every agent chat runs inside, as a git repo you own.",
+      "stack": [
+        "Markdown",
+        "Claude Code skills"
+      ],
+      "repo": "https://github.com/Harinder441/hos-brain",
+      "status": "repo"
+    },
+    {
+      "id": "hos-code",
+      "name": "hos-code",
+      "year": 2026,
+      "date": "2026-10",
+      "era": "agents",
+      "what": "Code view for hos: review diffs and pull requests from agent chats. A fork of px0.",
+      "stack": [
+        "Go"
+      ],
+      "repo": "https://github.com/Harinder441/hos-code",
+      "status": "repo"
+    },
+    {
+      "id": "brain",
+      "name": "My brain",
+      "year": 2026,
+      "date": "2026-09",
+      "era": "agents",
+      "what": "The private brain my agents run in: 63 skills, rules learned from my corrections, and a daily history of what they built.",
+      "stack": [
+        "Markdown",
+        "Node",
+        "git"
+      ],
+      "status": "private"
+    },
+    {
+      "id": "lifeos",
+      "name": "LifeOS",
+      "year": 2026,
+      "date": "2026-07",
+      "era": "agents",
+      "what": "My life-management system: capture, tasks, daily reviews and habits, used by me and by agents through a safe CLI.",
+      "stack": [
+        "Supabase Postgres",
+        "Deno edge functions",
+        "React 19",
+        "SwiftUI",
+        "Node CLI",
+        "Telegram"
+      ],
+      "status": "private"
+    },
+    {
+      "id": "tide",
+      "name": "Tide",
+      "year": 2025,
+      "date": "2025-09",
+      "era": "tools",
+      "what": "My own YouTube interface, grown into a personal media app for watching, reading and listening.",
+      "stack": [
+        "React",
+        "Vite",
+        "Supabase",
+        "YouTube Data API"
+      ],
+      "status": "private"
+    },
+    {
+      "id": "qtrip",
+      "name": "QTrip Dynamic",
+      "year": 2023,
+      "date": "2023-08",
+      "era": "web",
+      "what": "Travel site with dynamic pages, multi-select filters and carousels, no framework.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "link": "https://qtrip-dyanmic-harinder.netlify.app/",
+      "status": "live"
+    },
+    {
+      "id": "employee-manager",
+      "name": "Employee Manager",
+      "year": 2023,
+      "date": "2023-05",
+      "era": "web",
+      "what": "Employee management system with login.",
+      "stack": [
+        "PHP",
+        "MySQL"
+      ],
+      "status": "private"
+    },
+    {
+      "id": "github-pages",
+      "name": "harinder441.github.io",
+      "year": 2023,
+      "date": "2023-01",
+      "era": "python",
+      "what": "My first home page. The project cards still say 'Project 1 overview goes here'.",
+      "stack": [
+        "HTML",
+        "CSS"
+      ],
+      "link": "https://harinder441.github.io/",
+      "repo": "https://github.com/Harinder441/harinder441.github.io",
+      "status": "live"
+    },
+    {
+      "id": "password-manager",
+      "name": "Password manager",
+      "year": 2023,
+      "date": "2023-01",
+      "era": "python",
+      "what": "A GUI password generator and store.",
+      "stack": [
+        "Python",
+        "Tkinter"
+      ],
+      "status": "private"
+    },
+    {
+      "id": "snake",
+      "name": "Snake adventure",
+      "year": 2023,
+      "date": "2023-01",
+      "era": "python",
+      "what": "Snake, object-oriented and split into modules.",
+      "stack": [
+        "Python",
+        "Turtle"
+      ],
+      "status": "private"
+    },
+    {
+      "id": "num-methods",
+      "name": "Numerical methods toolkit",
+      "year": 2022,
+      "date": "2022",
+      "era": "maths",
+      "what": "A GUI toolkit for students and teachers to work numerical-methods problems.",
+      "stack": [
+        "Python",
+        "Tkinter"
+      ],
+      "status": "private"
+    }
+  ],
+  "avatar": null
+}

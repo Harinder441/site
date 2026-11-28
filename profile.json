@@ -1,0 +1,119 @@
+{
+  "name": "Harinder Singh",
+  "handle": "Harinder441",
+  "url": "https://harinder441.vercel.app",
+  "repo": "https://github.com/Harinder441/site",
+  "intro": [
+    "Maths graduate who chose code in the third year of a BSc.",
+    "Got serious with 100 Days of Python in January 2023. Today a system of AI agents writes almost all of my code.",
+    "I dictate by voice, review the plan and approve it. I built the system my agents work in."
+  ],
+  "location": "India (IST)",
+  "since": {
+    "coding": "2019",
+    "professional": "2023",
+    "skailama": "2024",
+    "fullyAgentic": "2026"
+  },
+  "avatar": {
+    "alt": "Harinder, from a photo: black turban, full beard"
+  },
+  "eras": [
+    {
+      "id": "maths",
+      "label": "Maths",
+      "period": "2019-2022"
+    },
+    {
+      "id": "python",
+      "label": "100 Days of Python",
+      "period": "2023"
+    },
+    {
+      "id": "web",
+      "label": "Web and first jobs",
+      "period": "2023-2024"
+    },
+    {
+      "id": "shopify",
+      "label": "Shopify at SkaiLama",
+      "period": "2024-"
+    },
+    {
+      "id": "tools",
+      "label": "My own tools",
+      "period": "2024-2025"
+    },
+    {
+      "id": "agents",
+      "label": "Agents",
+      "period": "2026-"
+    }
+  ],
+  "learn": [
+    {
+      "id": "l1",
+      "line": "Put the rules where agents read them: one git repo of rules, skills and history that every chat starts from.",
+      "backedBy": [
+        "brain",
+        "hos-brain",
+        "j20"
+      ]
+    },
+    {
+      "id": "l2",
+      "line": "Agent output is not done until you have tested it end to end yourself.",
+      "backedBy": [
+        "o011",
+        "o033"
+      ]
+    },
+    {
+      "id": "l3",
+      "line": "Let the LLM propose and let code decide: a deterministic engine validates, the user approves.",
+      "backedBy": [
+        "o034",
+        "o020"
+      ]
+    },
+    {
+      "id": "l4",
+      "line": "Measure what the agent loads: context is a budget, and a fresh chat can spend most of it on tool schemas and skill lists.",
+      "backedBy": [
+        "o028",
+        "o015"
+      ]
+    },
+    {
+      "id": "l5",
+      "line": "The tool around the model matters as much as the model: same model, very different speed.",
+      "backedBy": [
+        "o010"
+      ]
+    },
+    {
+      "id": "l6",
+      "line": "Design tools from real questions: count which tools the test questions actually call, then cut the rest.",
+      "backedBy": [
+        "o024",
+        "o031"
+      ]
+    },
+    {
+      "id": "l7",
+      "line": "Run real questions through a change before you ship it, and ship it dark first.",
+      "backedBy": [
+        "o047",
+        "o046"
+      ]
+    },
+    {
+      "id": "l8",
+      "line": "Give agents a narrow, safe door: a CLI with no database credentials and no bulk deletes.",
+      "backedBy": [
+        "lifeos",
+        "o041"
+      ]
+    }
+  ]
+}
