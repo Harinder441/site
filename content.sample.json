@@ -168,6 +168,22 @@
   ],
   "projects": [
     {
+      "id": "sahaj",
+      "name": "Sahaj",
+      "year": 2026,
+      "date": "2026-11",
+      "era": "agents",
+      "what": "Small Punjabi apps, offline and voice first. Tap the clock and it says the time in Punjabi. Maths and language are next.",
+      "stack": [
+        "PWA",
+        "Vite",
+        "JavaScript"
+      ],
+      "link": "https://sahaj-apps.vercel.app",
+      "repo": "https://github.com/Harinder441/sahaj",
+      "status": "live"
+    },
+    {
       "id": "hos",
       "name": "hos",
       "year": 2026,
