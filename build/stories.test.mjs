@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { loadStories } from './stories.mjs';
+import { loadStories, storyIndex, storyNext } from './stories.mjs';
 import { loadTerms } from '../scripts/check-private.mjs';
 
 const webp = (w, h) => {
@@ -84,6 +84,16 @@ test('an image with EXIF fails', () => {
   const exif = Buffer.from('EXIF\x04\x00\x00\x00abcd', 'latin1');
   const root = site({ 'stories/demo/index.md': md('demo', GOOD), 'stories/demo/a.webp': Buffer.concat([webp(10, 10), exif]) });
   assert.throws(() => loadStories(root, ids, []), /EXIF metadata/);
+});
+
+test('the index lists every story and the next link wraps round', () => {
+  const two = [{ id: 'a', title: 'A & B', lede: 'First **one**.' }, { id: 'b', title: 'Bee', lede: 'Second.' }];
+  const idx = storyIndex(two);
+  assert.match(idx, /<h3 id="h-a"><a href="\/story\/a\/">A &amp; B<\/a><\/h3><p>First <b>one<\/b>.<\/p>/);
+  assert.match(idx, /<a href="\/story\/b\/">Bee<\/a>/);
+  assert.match(storyNext(two, 0), /next story: <a href="\/story\/b\/">Bee<\/a> · <a href="\/story\/">all stories<\/a>/);
+  assert.match(storyNext(two, 1), /next story: <a href="\/story\/a\/">A &amp; B<\/a>/);
+  assert.doesNotMatch(storyNext(two.slice(0, 1), 0), /next story/);
 });
 
 test('text is escaped', () => {

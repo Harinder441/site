@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GENERIC, loadTerms, scanText } from '../scripts/check-private.mjs';
-import { loadStories } from './stories.mjs';
+import { loadStories, storyIndex, storyNext } from './stories.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -167,13 +167,22 @@ for (const f of STATICS) {
   writePage(f, fs.readFileSync(path.join(root, f), 'utf8'), path.join(dist, f));
 }
 const storyTemplate = fs.readFileSync(path.join(root, 'story.html'), 'utf8');
-for (const st of stories) {
+stories.forEach((st, i) => {
   const dir = path.join(dist, 'story', st.id);
   fs.mkdirSync(dir, { recursive: true });
-  const page = storyTemplate.replace('__STORY_HEAD__', () => st.head).replace('__STORY_BODY__', () => st.body);
+  const page = storyTemplate.replace('__STORY_HEAD__', () => st.head).replace('__STORY_BODY__', () => st.body).replace('__STORY_NEXT__', () => storyNext(stories, i));
   writePage(`story ${st.id}`, page, path.join(dir, 'index.html'), { __STORY_TITLE__: esc(st.title), __STORY_LEDE__: esc(st.lede), __STORY_ID__: st.id });
   for (const [f, bytes] of st.images) fs.writeFileSync(path.join(dir, f), bytes);
+});
+if (stories.length) {
+  const page = fs.readFileSync(path.join(root, 'story-index.html'), 'utf8').replace('__STORY_LIST__', () => storyIndex(stories));
+  writePage('story index', page, path.join(dist, 'story', 'index.html'));
 }
+const site = profile.url.replace(/\/$/, '');
+const pages = ['/', '/changelog', '/about', ...(stories.length ? ['/story/'] : []), ...stories.map((s) => `/story/${s.id}/`)];
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  pages.map((p) => `<url><loc>${esc(site + p)}</loc></url>\n`).join('') + '</urlset>\n');
+fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'content.js'), js);
 fs.writeFileSync(path.join(dist, avatarPath), av.bytes);
-console.log(`built dist/ from ${source}: ${content.oneLiners.length} lines, ${content.journey.length} milestones, ${content.projects.length} projects, ${content.now.length} now, ${stories.length} stories, avatar from ${av.from}, ${GENERIC.length} generic patterns and ${terms.length} private terms checked${preview ? ', preview title' : ''}`);
+console.log(`built dist/ from ${source}: ${content.oneLiners.length} lines, ${content.journey.length} milestones, ${content.projects.length} projects, ${content.now.length} now, ${stories.length} stories, ${pages.length} sitemap urls, avatar from ${av.from}, ${GENERIC.length} generic patterns and ${terms.length} private terms checked${preview ? ', preview title' : ''}`);

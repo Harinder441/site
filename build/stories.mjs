@@ -114,6 +114,15 @@ export function renderStory(story, id, images) {
   };
 }
 
+export function storyIndex(stories) {
+  return stories.map((s) => `<section aria-labelledby="h-${s.id}"><h3 id="h-${s.id}"><a href="/story/${s.id}/">${esc(s.title)}</a></h3><p>${inline(s.lede)}</p></section>`).join('\n');
+}
+
+export function storyNext(stories, i) {
+  const next = stories.length > 1 ? stories[(i + 1) % stories.length] : null;
+  return `<nav class="crumb mono next" aria-label="More stories">${next ? `next story: <a href="/story/${next.id}/">${esc(next.title)}</a> · ` : ''}<a href="/story/">all stories</a></nav>`;
+}
+
 export function loadStories(root, projectIds, terms) {
   const dir = path.join(root, 'stories');
   if (!fs.existsSync(dir)) return [];

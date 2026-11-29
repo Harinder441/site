@@ -324,6 +324,7 @@ details[open] summary .sub::after { content: "  -"; }
 .story .today li:first-child { border-top: 0; }
 .story .today b { font: 500 13px/1.9 var(--mono); color: var(--built); }
 .story .aside { color: var(--mut); font-size: 16.5px; font-style: italic; }
+.story .next { margin-top: 56px; }
 figure.shot { margin: 22px 0 28px; }
 figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg2); }
 figure.shot figcaption { margin-top: 8px; font: 12px/1.6 var(--mono); color: var(--mut); }

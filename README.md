@@ -41,7 +41,9 @@ project's id in the content:
   (`cwebp -metadata none`).
 
 The build renders `story.html` for each folder, copies the images, and adds `story` to that project, so its row
-shows a "the story" link. It stops and writes nothing when the project id is unknown, an image is missing, too big,
+shows a "the story" link. It also writes the index at `/story/` from `story-index.html`, a "next story" link at
+the foot of each story (in folder order, wrapping round), and `sitemap.xml` and `robots.txt` for every page. On
+Vercel, `cleanUrls` serves `/about` and `/changelog`; the `.html` addresses redirect to them. It stops and writes nothing when the project id is unknown, an image is missing, too big,
 carries metadata or is not used, a front-matter field is missing, or the text matches a private pattern.
 `npm test` runs these checks on broken sample stories.
 
