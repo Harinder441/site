@@ -73,7 +73,15 @@
     if ($('updated') && lastLine) $('updated').textContent = full(lastLine.w);
     Array.prototype.forEach.call(document.querySelectorAll('[data-links]'), function (n) { n.innerHTML = linkHTML(); });
   }
-  function code(s) { return s.replace(/`([^`]+)`/g, '<code>$1</code>'); }
+  // Runs on escaped text: bare addresses become links, a trailing sentence mark stays outside.
+  var URL_RE = /\bhttps:\/\/(?:[^\s<>"'`&]|&amp;)+|\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+(?:app|com|dev|io|org|net|ai)\b(?:\/(?:[^\s<>"'`&]|&amp;)*)?/gi;
+  function linkify(s) {
+    return s.replace(URL_RE, function (m) {
+      var tail = /[.,;:!?)]+$/.exec(m), u = tail ? m.slice(0, -tail[0].length) : m;
+      return '<a href="' + (/^https:\/\//i.test(u) ? u : 'https://' + u) + '" rel="noopener">' + u + '</a>' + (tail ? tail[0] : '');
+    });
+  }
+  function code(s) { return linkify(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
 
   // ---------- rows on the line of time (log and changelog) ----------
   function rowHTML(e, href) {
