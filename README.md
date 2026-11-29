@@ -12,7 +12,11 @@ Plain HTML, CSS and JavaScript. The only build step is a dependency-free Node sc
   shape, and writes static files to `dist/`. The pages make no network calls of their own.
 - **Previews and local builds:** the script reads `content.sample.json` instead and puts "preview" in the titles.
 
-Either way it merges `profile.json`, writes `dist/content.js` and the avatar, and copies the pages. It stops
+Either way it merges `profile.json`, writes `dist/content.js` and the avatar, and copies the pages. For the log,
+the changelog and about it also runs the page's own script once in Node (`build/prerender.mjs`, a small stand-in
+for the DOM) and writes what it draws into the HTML, so the text is there without JavaScript; in the browser the
+script draws the same markup again. A Google site-verification code goes in `profile.json`
+`googleSiteVerification` and lands in the head of `/`. It stops
 with an error, and writes nothing, when the content is missing, has no lines, has a bad shape, or contains
 something that looks like an email address, a phone number or a credential.
 

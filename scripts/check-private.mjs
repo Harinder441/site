@@ -25,7 +25,8 @@ export function loadTerms(file) {
 export function scanText(text, terms, { generic = true } = {}) {
   const hits = [];
   text.split('\n').forEach((row, i) => {
-    if (generic) for (const [label, re] of GENERIC) if (re.test(row)) hits.push({ line: i + 1, what: label });
+    const publicCode = /^\s*"googleSiteVerification": "[A-Za-z0-9_-]{10,100}",?$/.test(row);
+    if (generic) for (const [label, re] of GENERIC) if (re.test(row) && !(publicCode && label === 'long token')) hits.push({ line: i + 1, what: label });
     for (const t of terms || []) if (t.re.test(row)) hits.push({ line: i + 1, what: `private term (line ${t.line} of the term file)` });
   });
   return hits;

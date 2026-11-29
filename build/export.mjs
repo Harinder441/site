@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GENERIC, loadTerms, scanText } from '../scripts/check-private.mjs';
 import { loadStories, storyIndex, storyNext } from './stories.mjs';
+import { prerender } from './prerender.mjs';
+import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -139,7 +141,12 @@ const [ny, nm, nd] = newest.split('-').map(Number);
 const linkHTML = [['github', 'github', ' rel="me"'], ['linkedin', 'linkedin', ' rel="me"'], ['hos', 'hos docs', '']]
   .filter(([k]) => content.links[k]).map(([k, label, rel]) => `<a href="${esc(content.links[k])}"${rel}>${label}</a>`).join('');
 const avatarPath = `assets/avatar.${av.ext}`;
+const verify = profile.googleSiteVerification || '';
+if (verify && !/^[A-Za-z0-9_-]{10,100}$/.test(verify)) fail('profile.json googleSiteVerification has a bad shape');
+const person = { '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: profile.url.replace(/\/$/, '') + '/', jobTitle: profile.jobTitle, sameAs: [content.links.github, content.links.linkedin].filter(Boolean) };
 const fill = {
+  __PERSON__: `<script type="application/ld+json">${JSON.stringify(person).replace(/</g, '\\u003c')}</script>`,
+  __VERIFY__: verify && `<meta name="google-site-verification" content="${esc(verify)}">`,
   __SITE_URL__: esc(profile.url.replace(/\/$/, '')),
   __REPO_URL__: esc(profile.repo),
   __UPDATED__: `${nd} ${MONTHS[nm - 1]} ${ny}`,
@@ -154,17 +161,27 @@ const fill = {
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, 'assets'), { recursive: true });
 fs.mkdirSync(path.join(dist, 'fonts'), { recursive: true });
+const SCRIPT_OF = { 'index.html': 'app.js', 'changelog.html': 'changelog.js', 'about.html': 'about.js' };
+const readSrc = (f) => fs.readFileSync(path.join(root, f), 'utf8');
 function writePage(f, s, out, extra = {}) {
   for (const [k, v] of Object.entries({ ...extra, ...fill })) s = s.replaceAll(k, v);
   s = s.replaceAll('assets/avatar.webp', avatarPath);
   if (preview) s = s.replace('<title>', '<title>preview · ');
   const left = s.match(/__[A-Z_]+__/);
   if (left) { fs.rmSync(dist, { recursive: true, force: true }); fail(`${f} has an unfilled placeholder ${left[0]}`); }
+  if (SCRIPT_OF[f]) {
+    try {
+      s = prerender(s, [readSrc('lib.js'), readSrc(SCRIPT_OF[f])], content);
+    } catch (e) {
+      fs.rmSync(dist, { recursive: true, force: true });
+      fail(`${f} prerender: ${e.message}`);
+    }
+  }
   fs.writeFileSync(out, s);
 }
 for (const f of STATICS) {
   if (!f.endsWith('.html')) { fs.copyFileSync(path.join(root, f), path.join(dist, f)); continue; }
-  writePage(f, fs.readFileSync(path.join(root, f), 'utf8'), path.join(dist, f));
+  writePage(f, readSrc(f), path.join(dist, f));
 }
 const storyTemplate = fs.readFileSync(path.join(root, 'story.html'), 'utf8');
 stories.forEach((st, i) => {
@@ -179,9 +196,19 @@ if (stories.length) {
   writePage('story index', page, path.join(dist, 'story', 'index.html'));
 }
 const site = profile.url.replace(/\/$/, '');
-const pages = ['/', '/changelog', '/about', ...(stories.length ? ['/story/'] : []), ...stories.map((s) => `/story/${s.id}/`)];
+function committed(p) {
+  try {
+    const d = execFileSync('git', ['log', '-1', '--format=%cs', '--', p], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : content.meta.built;
+  } catch {
+    return content.meta.built;
+  }
+}
+const storyDates = stories.map((s) => committed(`stories/${s.id}`));
+const pages = [['/', newest], ['/changelog', newest], ['/about', newest],
+  ...(stories.length ? [['/story/', storyDates.slice().sort().pop()]] : []), ...stories.map((s, i) => [`/story/${s.id}/`, storyDates[i]])];
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  pages.map((p) => `<url><loc>${esc(site + p)}</loc></url>\n`).join('') + '</urlset>\n');
+  pages.map(([p, d]) => `<url><loc>${esc(site + p)}</loc><lastmod>${d}</lastmod></url>\n`).join('') + '</urlset>\n');
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'content.js'), js);
 fs.writeFileSync(path.join(dist, avatarPath), av.bytes);
